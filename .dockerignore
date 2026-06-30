@@ -1,0 +1,42 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual Environment ──
+venv/
+.venv/
+env/
+
+# ── IDE ──
+.idea/
+.vscode/
+*.swp
+
+# ── Git ──
+.git/
+.gitignore
+
+# ── Data (mounted at runtime) ──
+data/
+logs/
+
+# ── Environment ──
+.env
+.env.local
+.env.example
+
+# ── Tests ──
+.pytest_cache/
+htmlcov/
+.coverage
+
+# ── Docs ──
+*.md
+!requirements.txt
+
+# ── Claude ──
+.claude/

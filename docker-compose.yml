@@ -1,0 +1,38 @@
+# ── 自主任务规划 Agent 系统 Docker Compose 配置 ──
+# 启动: docker-compose up -d
+# 停止: docker-compose down
+
+version: "3.9"
+
+services:
+  agent-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: atp-agent-system
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      - LLM_MODEL=${LLM_MODEL:-qwen-plus}
+      - LLM_TEMPERATURE=${LLM_TEMPERATURE:-0.3}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - DB_PATH=/app/data/agent_tasks.db
+    volumes:
+      # 持久化数据库和日志
+      - agent_data:/app/data
+      - agent_logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  agent_data:
+    driver: local
+  agent_logs:
+    driver: local
